@@ -1,7 +1,29 @@
 # 专利全文 PDF 取证源（本包 fetch_patent_pdf.py 使用）
-# 全文只走 Google Patents；国知局 epub 仅核验著录。priority 越小越优先。
+# 下载途径：① computer-use MCP 桌面控制（真人浏览器，可下国知局单行本，见下方 computer_use_mcp，主下载）
+# ② 技能脚本走 Google Patents（下方 sources，Google 连得上时常规件）。国知局 epub 仅核验著录。priority 越小越优先。
 
 sources:
+  - id: computer_use_mcp
+    priority: 5
+    role: primary_download
+    status: proven
+    name: computer-use MCP 桌面控制（真人浏览器）
+    notes: |
+      默认主途径（Google Patents 连不上 / 遇瑞数 WAF / 验证码、或需下国知局单行本全文时亦用）。
+      前置：用户须先自行登录其国知局账户（单行本下载需登录态；技能不代登录、不接触/不保存
+      凭据），登录态保留在用户浏览器会话。
+      用 windows-computer-use MCP 操作本机 Chrome/Edge：导航 epub.cnipa.gov.cn/patent/{pub}
+      （或 Google Patents 详情页），点击「单行本」/下载链接，过人机验证后保存 PDF 到
+      outputs/patent_reader/${RUN}/source/{pub}.pdf。真人浏览器可过 WAF/验证码，不受服务端接口
+      不稳定限制。之后仍走 extract_patent_text.py。
+      逐篇操作序列 + 踩坑（输入法乱码/检索框残留/公开号点击/文献浏览不刷新/下载图标位置/
+      等待与点击频次/出错查验与求助）：见 references/gui_download_cnipa.md（实测 21 篇成功；
+      全部走 windows-computer-use MCP，原 pi-computer-use ref 工具已卸载）。
+      侵权与反爬虫安全警告：全文 PDF 为法定公开信息；下载件仅限个人研究与内部流程，禁止再分发/转售/商业建库；保持真人人工节奏、控制单次数量，勿自动化批量高频抓取；不绕过验证码/登录/付费访问控制；遇风控即停并人工降频。
+      合规：全文 PDF 为法定公开信息，真人浏览器 GUI 下载属正常人工访问（过验证码为真人
+      输入、非绕过技术措施）；保持人工节奏、控制单次数量，勿自动化批量；仅限个人研究与
+      内部流程，勿再分发/转售/商业建库，商业用途走官方/授权渠道；不绕过登录/付费访问控制。
+
   - id: google_patents_page
     priority: 10
     role: primary
